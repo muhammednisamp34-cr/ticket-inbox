@@ -1,8 +1,9 @@
 import { connection } from 'next/server'
-import { api, ApiError } from '@/lib/api'
+import { api } from '@/lib/server-api'
+import { ApiError } from '@/lib/api'
 
 export async function GET() {
-  await connection() // run on every request, never at build time
+  await connection()
 
   try {
     const data = await api<{ open: number }>('/tickets/inbox-count')

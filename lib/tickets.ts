@@ -1,4 +1,5 @@
-import { api } from './api'
+import { api as publicApi } from './api'
+import { api } from './server-api'
 import type { Category, TicketDetail, TicketPage } from './types'
 
 export async function getTickets(filters: { status?: string; q?: string } = {}) {
@@ -13,5 +14,5 @@ export async function getTicket(id: number) {
 }
 
 export async function getCategories() {
-  return api<{ items: Category[] }>('/meta/categories')
+  return publicApi<{ items: Category[] }>('/meta/categories')
 }

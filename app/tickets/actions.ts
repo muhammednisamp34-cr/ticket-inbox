@@ -1,7 +1,7 @@
 'use server'
 
 import { refresh } from 'next/cache'
-import { api } from '@/lib/api'
+import { api } from '@/lib/server-api'
 import type { TicketStatus } from '@/lib/types'
 
 export async function updateStatus(id: number, status: TicketStatus) {
@@ -9,5 +9,5 @@ export async function updateStatus(id: number, status: TicketStatus) {
     method: 'PATCH',
     body: JSON.stringify({ status }),
   })
-  refresh() // show the new data on screen
+  refresh()
 }
