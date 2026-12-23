@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { api } from '@/lib/api'
 
 // Shows how many open tickets the team has. Refreshes every 15 seconds.
 export function InboxBadge() {
@@ -9,7 +8,8 @@ export function InboxBadge() {
 
   useEffect(() => {
     const load = () =>
-      api<{ open: number }>('/tickets/inbox-count')
+      fetch('/api/inbox-count')
+        .then((res) => (res.ok ? res.json() : Promise.reject()))
         .then((d) => setOpen(d.open))
         .catch(() => setOpen(null))
     load()

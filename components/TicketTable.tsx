@@ -1,25 +1,31 @@
 'use client'
 
 import Link from 'next/link'
-import { useState } from 'react'
+import { useSyncExternalStore } from 'react'
 import type { Ticket } from '@/lib/types'
 import { StatusSelect } from './StatusSelect'
 import { StatusPill } from './StatusPill'
 
 type Density = 'comfortable' | 'compact'
 
+function subscribe(onChange: () => void) {
+  window.addEventListener('density-change', onChange)
+  return () => window.removeEventListener('density-change', onChange)
+}
+
+const getSaved = (): Density =>
+  localStorage.getItem('density') === 'compact' ? 'compact' : 'comfortable'
+
+const getServer = (): Density => 'comfortable'
+
 export function TicketTable({ tickets }: { tickets: Ticket[] }) {
-  // Remember the user's preferred density between visits.
-  const [density, setDensity] = useState<Density>(() =>
-    typeof window !== 'undefined'
-      ? ((localStorage.getItem('density') as Density) ?? 'comfortable')
-      : 'comfortable',
-  )
+  // Server and first browser render use getServer, then React switches to the saved value.
+  const density = useSyncExternalStore(subscribe, getSaved, getServer)
 
   function toggle() {
     const next = density === 'compact' ? 'comfortable' : 'compact'
     localStorage.setItem('density', next)
-    setDensity(next)
+    window.dispatchEvent(new Event('density-change'))
   }
 
   return (
