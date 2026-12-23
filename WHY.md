@@ -6,9 +6,9 @@ Short answers. Refer to your own files.
 
 1.  Compact view console error: The server cannot read localStorage, so it rendered "comfortable", but the browser rendered the saved "compact". This caused a hydration mismatch. I fixed it with useSyncExternalStore in TicketTable.tsx.
 2. Quick search showing older results:
-3. Status reverting after reload:
-4. Viewer seeing platform tickets:
-5. 5. API token / sidebar badge: The badge showed "–" because the browser called the external API directly and CORS blocked it. I added app/api/inbox-count/route.ts so my server makes the call. The token still uses NEXT_PUBLIC_, so it is visible to the browser. I will fix this with login.
+3. Older requests could finish after newer ones and overwrite the results. I cancel the previous request with AbortController.
+4. The ticket list was cached for hours and was not cleared after a status change. I removed the cache and refresh the page after the update.
+5. API token / sidebar badge: The badge showed "–" because the browser called the external API directly and CORS blocked it. I added app/api/inbox-count/route.ts so my server makes the call. The token still uses NEXT_PUBLIC_, so it is visible to the browser. I will fix this with login.
 ## Questions
 
 1. Which components use `'use client'`, and why can't each run on the server?
