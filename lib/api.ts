@@ -6,7 +6,7 @@ import type { TicketStatus } from './types'
 export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000'
 
 // TODO(auth): temporary token until login exists
-const TOKEN = process.env.NEXT_PUBLIC_API_TOKEN
+// const TOKEN = process.env.NEXT_PUBLIC_API_TOKEN
 
 export class ApiError extends Error {
   constructor(
@@ -23,7 +23,7 @@ export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
     ...init,
     headers: {
       'content-type': 'application/json',
-      authorization: `Bearer ${TOKEN}`,
+      // authorization: `Bearer ${TOKEN}`,
       ...init.headers,
     },
   })
